@@ -1,0 +1,1 @@
+export { ResumeBand } from './ResumeBand';

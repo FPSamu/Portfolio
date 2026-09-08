@@ -1,0 +1,17 @@
+.track {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  z-index: var(--z-sticky);
+  background: transparent;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--vermilion), var(--electric) 55%, var(--acid));
+  transition: transform 90ms linear;
+}

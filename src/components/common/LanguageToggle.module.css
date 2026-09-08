@@ -1,0 +1,38 @@
+.toggle {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.option {
+  padding: 0.42rem 0.6rem;
+  color: var(--ink-faint);
+  background: transparent;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.option:hover {
+  color: var(--ink);
+}
+
+.option + .option {
+  border-left: 1px solid var(--rule-strong);
+}
+
+/* El idioma activo se compone en negativo, como un titular invertido. */
+.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.active:hover {
+  color: var(--paper);
+}

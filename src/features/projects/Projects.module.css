@@ -1,0 +1,24 @@
+.featured {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.indexHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+  padding-block: var(--space-xl) var(--space-2xs);
+  color: var(--ink-faint);
+}
+
+.indexHeadSpacer {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.note {
+  padding-top: var(--space-m);
+  color: var(--ink-faint);
+  max-width: 54ch;
+}

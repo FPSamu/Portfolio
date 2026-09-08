@@ -1,0 +1,57 @@
+.footer {
+  margin-top: var(--space-3xl);
+  padding-bottom: var(--space-xl);
+}
+
+.colophon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-m);
+  padding-block: var(--space-l);
+  align-items: start;
+}
+
+.block {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.blockTitle {
+  color: var(--ink-faint);
+}
+
+.list {
+  display: grid;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  padding-top: var(--space-s);
+  color: var(--ink-faint);
+}
+
+.footSpacer {
+  margin-left: auto;
+}
+
+.press {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+}
+
+/* Cursor de terminal parpadeando: el guiño "de código" del pie. */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  background: var(--vermilion);
+  vertical-align: -0.12em;
+  margin-left: 0.15em;
+  animation: caret-blink 1.1s steps(1) infinite;
+}

@@ -1,0 +1,88 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+
+/* Cuerpo a dos columnas con filete divisorio: maquetación de diario. */
+.columns {
+  columns: 2;
+  column-gap: var(--space-l);
+  column-rule: 1px solid var(--rule-hair);
+  orphans: 3;
+  widows: 3;
+}
+
+.columns > p {
+  margin: 0;
+  break-inside: avoid-column;
+}
+
+.columns > p + p {
+  margin-top: var(--space-s);
+  text-indent: 1.4em;
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-m);
+  border-left: 1px solid var(--rule);
+  padding-left: var(--space-m);
+  position: sticky;
+  top: 5.5rem;
+}
+
+.asideTitle {
+  color: var(--ink-faint);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid var(--rule);
+}
+
+.principles {
+  display: grid;
+  gap: var(--space-s);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: principle;
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2xs);
+  align-items: baseline;
+  counter-increment: principle;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.principle:hover {
+  transform: translateX(4px);
+}
+
+.principle::before {
+  content: counter(principle, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--vermilion);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 62rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .columns {
+    columns: 1;
+  }
+
+  .aside {
+    position: static;
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-m);
+  }
+}

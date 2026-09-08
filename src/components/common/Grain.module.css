@@ -1,0 +1,25 @@
+.grain {
+  position: fixed;
+  inset: -150%;
+  width: 400%;
+  height: 400%;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  /* Ruido generado en el propio SVG: cero peticiones, cero peso. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation: grain-shift 7s steps(10) infinite;
+  will-change: transform;
+}
+
+:global(:root[data-theme='night']) .grain {
+  mix-blend-mode: screen;
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}

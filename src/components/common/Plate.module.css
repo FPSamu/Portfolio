@@ -1,0 +1,142 @@
+/* "Plancha": la imagen tratada como un grabado de periódico.
+   En reposo va en semitono monocromo; al acercarse recupera el color. */
+.figure {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-sunk);
+  aspect-ratio: var(--plate-ratio, 4 / 3);
+  isolation: isolate;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.35) brightness(1.02);
+  transition:
+    filter var(--dur-slow) var(--ease-out),
+    transform var(--dur-glacial) var(--ease-out);
+  will-change: transform;
+}
+
+/* Trama de puntos superpuesta: el semitono de imprenta. */
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--ink) 0.9px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.32;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  mix-blend-mode: multiply;
+}
+
+/* Baño de color por tono, en modo tinta. */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--plate-tone, transparent);
+  mix-blend-mode: color;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.frame:hover .image,
+.frame:focus-within .image {
+  filter: none;
+  transform: scale(1.045);
+}
+
+.frame:hover::after,
+.frame:focus-within::after {
+  opacity: 0.08;
+}
+
+.frame:hover::before,
+.frame:focus-within::before {
+  opacity: 0.55;
+}
+
+.toneVermilion { --plate-tone: var(--vermilion); }
+.toneElectric { --plate-tone: var(--electric); }
+.toneAcid { --plate-tone: var(--acid); }
+.toneNeutral { --plate-tone: transparent; }
+
+/* Deriva lenta permanente: la imagen nunca está del todo quieta. */
+.drift .image {
+  animation: float-drift 11s var(--ease-in-out) infinite;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  padding-top: var(--space-3xs);
+  border-top: 1px solid var(--rule-hair);
+}
+
+/* ── Edición vespertina ──────────────────────────────────────────
+   Las láminas se imprimen sobre papel claro; sobre tinta hay que
+   bajarles la luz o queman la página. El color sigue volviendo al hover. */
+:global(:root[data-theme='night']) .image {
+  filter: grayscale(1) contrast(1.1) brightness(0.58);
+}
+
+:global(:root[data-theme='night']) .frame:hover .image,
+:global(:root[data-theme='night']) .frame:focus-within .image {
+  filter: brightness(0.92);
+}
+
+:global(:root[data-theme='night']) .frame::after {
+  background-image: radial-gradient(circle, #000 0.9px, transparent 1px);
+  opacity: 0.5;
+}
+
+:global(:root[data-theme='night']) .frame:hover::after,
+:global(:root[data-theme='night']) .frame:focus-within::after {
+  opacity: 0.12;
+}
+
+/* ── Encaje completo ─────────────────────────────────────────────
+   Para capturas verticales (móvil) que recortadas perderían casi todo.
+   La imagen se muestra entera y el marco se convierte en un passe-partout
+   de papel, como una lámina montada en una revista. */
+.fitContain {
+  background: var(--paper-sunk);
+}
+
+.fitContain .image {
+  object-fit: contain;
+  padding: var(--space-m);
+}
+
+/* Sin recorte no hay nada que "acercar": el zoom deformaría el montaje.
+   El hover solo devuelve el color. */
+.fitContain:hover .image,
+.fitContain:focus-within .image {
+  transform: none;
+}
+
+/* Trama del passe-partout, para que el fondo no lea como un hueco vacío. */
+.fitContain::before {
+  background:
+    var(--plate-tone, transparent)
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 6px,
+      color-mix(in oklab, var(--ink) 5%, transparent) 6px 7px
+    );
+}

@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL · sustrato de papel, filetes maestros y utilidades
+   de revelado compartidas por todas las secciones.
+   ═══════════════════════════════════════════════════════════════ */
+
+body {
+  background-color: var(--paper);
+  /* Textura de papel prensa: dos tramas sutiles superpuestas. */
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(224, 51, 10, 0.05), transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(27, 47, 232, 0.045), transparent 46%);
+  background-attachment: fixed;
+  transition: background-color var(--dur-slow) var(--ease-out), color var(--dur-slow) var(--ease-out);
+  overflow-x: hidden;
+}
+
+/* ── Contenedores ──────────────────────────────────────────────*/
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.shell--narrow {
+  max-width: 62rem;
+}
+
+/* ── Filetes maestros: la firma visual del broadsheet ──────────*/
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+.rule--thick {
+  border-top-width: 3px;
+  border-top-color: var(--ink);
+}
+
+/* Doble filete grueso+fino, exactamente como una cabecera impresa */
+.rule--double {
+  border: 0;
+  height: 5px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin: 0;
+}
+
+/* Filete que se dibuja solo al entrar en pantalla */
+.rule--draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-glacial) var(--ease-out);
+}
+
+.is-revealed .rule--draw,
+.rule--draw.is-revealed {
+  transform: scaleX(1);
+}
+
+/* ── Revelados por scroll ──────────────────────────────────────*/
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Revelado de titular: sube desde detrás de una máscara */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+.reveal-mask > * {
+  display: block;
+  transform: translateY(105%);
+  transition: transform var(--dur-glacial) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.is-revealed .reveal-mask > *,
+.reveal-mask.is-revealed > * {
+  transform: none;
+}
+
+/* ── Accesibilidad ─────────────────────────────────────────────*/
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -120%;
+  z-index: var(--z-overlay);
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--space-2xs) var(--space-s);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  translate: -50% 0;
+}
+
+/* ── Cursor personalizado activo: ocultamos el nativo ──────────*/
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button {
+  cursor: none;
+}
+
+/* ── Animaciones ambientales compartidas ───────────────────────*/
+@keyframes marquee-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-5%, -10%); }
+  20%  { transform: translate(-15%, 5%); }
+  30%  { transform: translate(7%, -25%); }
+  40%  { transform: translate(-5%, 25%); }
+  50%  { transform: translate(-15%, 10%); }
+  60%  { transform: translate(15%, 0); }
+  70%  { transform: translate(0, 15%); }
+  80%  { transform: translate(3%, 35%); }
+  90%  { transform: translate(-10%, 10%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes float-drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.9rem) rotate(0.4deg); }
+}
+
+/* ── Impresión: que el portafolio también funcione en papel ────*/
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .reveal,
+  .reveal-mask > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

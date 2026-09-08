@@ -1,0 +1,66 @@
+.list {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: var(--space-m);
+  align-items: start;
+  padding-block: var(--space-l);
+  border-bottom: 1px solid var(--rule);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.period {
+  color: var(--vermilion);
+}
+
+.credential {
+  font-size: var(--step-2);
+  margin: 0;
+}
+
+.institution {
+  color: var(--ink-muted);
+}
+
+.summary {
+  max-width: 54ch;
+  color: var(--ink-muted);
+  padding-top: var(--space-3xs);
+}
+
+.links {
+  padding-top: var(--space-2xs);
+}
+
+/* Sin imagen, la celda derecha se convierte en un sello tipográfico. */
+.stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--rule);
+  color: var(--ink-faint);
+  text-align: center;
+  padding: var(--space-s);
+}
+
+@media (max-width: 62rem) {
+  .entry {
+    grid-template-columns: 1fr;
+  }
+
+  .stamp {
+    display: none;
+  }
+}

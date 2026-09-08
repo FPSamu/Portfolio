@@ -1,0 +1,114 @@
+/* Banda de ancho completo: rompe la retícula y anuncia el CV. */
+.band {
+  position: relative;
+  margin-top: var(--space-3xl);
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-m);
+  align-items: center;
+  padding-block: var(--space-xl);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.title {
+  font-size: var(--step-4);
+  margin: 0;
+}
+
+.note {
+  color: color-mix(in oklab, var(--paper) 62%, transparent);
+  max-width: 40ch;
+}
+
+/* Botón invertido: el papel se vuelve tinta al pasar el cursor. */
+.download {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.1rem 1.8rem;
+  border: 1px solid var(--paper);
+  color: var(--paper);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.download::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform: scale(0, 1);
+  transform-origin: right center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.download:hover::before,
+.download:focus-visible::before {
+  transform: scale(1, 1);
+  transform-origin: left center;
+}
+
+.download:hover,
+.download:focus-visible {
+  color: var(--ink);
+}
+
+.download > * {
+  position: relative;
+  z-index: 1;
+}
+
+.arrow {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.download:hover .arrow {
+  transform: translateY(3px);
+}
+
+/* Marca de agua tipográfica que se desliza sola por el fondo. */
+.watermark {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  z-index: -1;
+  opacity: 0.07;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: marquee-drift 38s linear infinite;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
+  font-weight: 900;
+  font-size: 9rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+@media (max-width: 52rem) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: var(--step-3);
+  }
+}

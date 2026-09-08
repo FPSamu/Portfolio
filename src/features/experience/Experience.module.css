@@ -1,0 +1,177 @@
+/* ═══ Trayectoria: columna de archivo ═══════════════════════════ */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 8rem 1.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--rule);
+}
+
+.entry:first-child {
+  border-top: 1px solid var(--ink);
+}
+
+/* ── Columna del periodo, pegada mientras dura la entrada ────── */
+.period {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.periodYears {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 72;
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.current {
+  color: var(--vermilion);
+}
+
+.periodLocation {
+  color: var(--ink-faint);
+}
+
+/* ── Raíl vertical con marcador ──────────────────────────────── */
+.rail {
+  position: relative;
+  justify-self: center;
+  width: 1px;
+  background: var(--rule);
+}
+
+.marker {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transition: background var(--dur-slow) var(--ease-out), scale var(--dur-slow) var(--ease-spring);
+  scale: 0.6;
+}
+
+.entry:hover .marker,
+:global(.is-revealed) .marker {
+  background: var(--vermilion);
+  scale: 1;
+}
+
+/* El puesto actual late por su cuenta. */
+.markerCurrent::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--vermilion);
+  border-radius: 50%;
+  animation: marker-ripple 2.6s var(--ease-out) infinite;
+}
+
+@keyframes marker-ripple {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ── Contenido ───────────────────────────────────────────────── */
+.body {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.heading {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.role {
+  font-size: var(--step-2);
+  margin: 0;
+}
+
+.company {
+  color: var(--vermilion);
+}
+
+.summary {
+  max-width: 56ch;
+  color: var(--ink-muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-m);
+  align-items: start;
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-2xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.highlight {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2xs);
+  align-items: baseline;
+}
+
+/* Viñeta cuadrada de imprenta, no un punto genérico. */
+.highlight::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+  translate: 0 -0.15em;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  align-items: center;
+  padding-top: var(--space-2xs);
+  border-top: 1px solid var(--rule-hair);
+}
+
+@media (max-width: 62rem) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+    padding-block: var(--space-l);
+  }
+
+  .period {
+    position: static;
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

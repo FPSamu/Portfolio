@@ -1,0 +1,46 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: currentColor;
+}
+
+.public {
+  color: var(--vermilion);
+}
+
+/* Solo el estado "en línea" late: es el que invita a hacer clic. */
+.public .pip {
+  animation: pip-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+.private .pip {
+  border-radius: 0;
+}
+
+.archived .pip {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+@keyframes pip-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  50% { box-shadow: 0 0 0 4px transparent; opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public .pip { animation: none; }
+}

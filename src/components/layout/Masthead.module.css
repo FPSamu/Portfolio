@@ -1,0 +1,230 @@
+/* ═══ Cabecera de portada ═══════════════════════════════════════ */
+
+.masthead {
+  padding-top: var(--space-s);
+}
+
+/* ── Línea de edición: fecha, volumen, plaza ────────────────── */
+.edition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-m);
+  padding-block: var(--space-2xs) var(--space-xs);
+  color: var(--ink-muted);
+}
+
+.editionSpacer {
+  margin-left: auto;
+}
+
+/* Señal de disponibilidad: lo primero que debe ver quien recluta. */
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--vermilion);
+}
+
+.pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+  animation: availability-pip 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes availability-pip {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pip { animation: none; }
+}
+
+/* ── El nombre, a todo lo ancho ─────────────────────────────── */
+.titleBlock {
+  padding-block: clamp(0.5rem, 1.4vw, 1.4rem);
+}
+
+/* El tamaño real lo calcula `useFitText`; --step-7 solo evita el salto
+   visual del primer pintado. Ver useFitText.ts. */
+.title {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  font-size: var(--step-7);
+  line-height: 0.82;
+}
+
+.titleText {
+  display: inline-block;
+  white-space: nowrap;
+  text-transform: uppercase;
+  animation: masthead-ink var(--dur-glacial) var(--ease-out) both;
+}
+
+/* La cabecera entra como si la prensa acabara de imprimirla. */
+@keyframes masthead-ink {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-m);
+  padding-top: var(--space-xs);
+  color: var(--ink-muted);
+}
+
+/* ── Índice de secciones ────────────────────────────────────── */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  flex: 1 1 auto;
+  border-right: 1px solid var(--rule);
+}
+
+.navItem:last-child {
+  border-right: 0;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  padding: 0.7rem var(--space-xs);
+  text-decoration: none;
+  color: var(--ink);
+  overflow: hidden;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* Relleno de tinta que sube desde abajo al pasar el cursor. */
+.navLink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform var(--dur-base) var(--ease-out);
+  z-index: 0;
+}
+
+.navLink:hover::before,
+.navLink:focus-visible::before {
+  transform: translateY(0);
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--paper);
+}
+
+.navLabel,
+.navFolio {
+  position: relative;
+  z-index: 1;
+}
+
+.navFolio {
+  color: var(--ink-faint);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover .navFolio {
+  color: var(--vermilion);
+}
+
+/* Sección activa: marcada con el acento, no con negrita. */
+.isActive .navLabel {
+  color: var(--vermilion);
+}
+
+.isActive .navFolio {
+  color: var(--vermilion);
+}
+
+/* ═══ Barra compacta que aparece al bajar ═══════════════════════ */
+.sticky {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: 0.55rem var(--gutter);
+  background: color-mix(in oklab, var(--paper) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-105%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.stickyVisible {
+  transform: translateY(0);
+}
+
+.stickyName {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 72;
+  font-weight: 700;
+  font-size: var(--step-0);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.stickyNav {
+  display: flex;
+  gap: var(--space-m);
+  margin-left: auto;
+  list-style: none;
+  margin-block: 0;
+  padding: 0;
+}
+
+.stickyLink {
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.stickyLink:hover,
+.stickyLinkActive {
+  color: var(--ink);
+}
+
+.stickyLinkActive {
+  color: var(--vermilion);
+}
+
+@media (max-width: 60rem) {
+  .stickyNav {
+    display: none;
+  }
+
+  .title {
+    font-size: var(--step-5);
+  }
+}

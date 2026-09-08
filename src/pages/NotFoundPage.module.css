@@ -1,0 +1,18 @@
+.page {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  gap: var(--space-s);
+  text-align: center;
+  padding-block: var(--space-3xl);
+}
+
+.code {
+  font-size: var(--step-7);
+  line-height: 0.8;
+  color: var(--vermilion);
+}
+
+.link {
+  justify-self: center;
+}

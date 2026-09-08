@@ -1,0 +1,165 @@
+/* ═══ Índice de proyectos: los "clasificados" del periódico ═════ */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.row {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  isolation: isolate;
+}
+
+/* Banda de tinta que barre la fila de izquierda a derecha. */
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
+  z-index: -1;
+}
+
+.row:hover::before,
+.row:focus-within::before {
+  transform: scaleX(1);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: var(--space-s);
+  padding: var(--space-m) var(--space-2xs);
+  text-decoration: none;
+  color: var(--ink);
+  transition: color var(--dur-base) var(--ease-out), padding-left var(--dur-base) var(--ease-out);
+}
+
+.row:hover .link,
+.row:focus-within .link {
+  color: var(--paper);
+  padding-left: var(--space-m);
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.row:hover .number {
+  color: var(--vermilion);
+}
+
+.titleCell {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 72;
+  font-weight: 600;
+  font-size: var(--step-2);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary {
+  color: var(--ink-faint);
+  font-size: var(--step--1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.row:hover .summary {
+  color: color-mix(in oklab, var(--paper) 70%, transparent);
+}
+
+.year,
+.status {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.row:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Panel que persigue al cursor ────────────────────────────── */
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: min(22rem, 30vw);
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  scale: 0.9;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    scale var(--dur-base) var(--ease-spring);
+  will-change: transform;
+}
+
+.previewVisible {
+  opacity: 1;
+  scale: 1;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) saturate(1.05);
+}
+
+@media (max-width: 62rem) {
+  .link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-block: var(--space-s);
+  }
+
+  .summary,
+  .status {
+    display: none;
+  }
+
+  .title {
+    font-size: var(--step-1);
+    white-space: normal;
+  }
+}

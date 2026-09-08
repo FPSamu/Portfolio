@@ -1,0 +1,43 @@
+.section {
+  padding-block: var(--space-3xl) 0;
+  scroll-margin-top: 5rem;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-2xs);
+}
+
+.folio {
+  color: var(--vermilion);
+  flex: none;
+}
+
+.title {
+  flex: none;
+  color: var(--ink);
+}
+
+.meta {
+  margin-left: auto;
+  color: var(--ink-faint);
+  flex: none;
+}
+
+.rules {
+  display: grid;
+  gap: 2px;
+}
+
+.intro {
+  padding-top: var(--space-m);
+  max-width: 46ch;
+  color: var(--ink-muted);
+}
+
+.body {
+  padding-top: var(--space-l);
+}

@@ -1,0 +1,159 @@
+/* ═══════════════════════════════════════════════════════════════
+   TIPOGRAFÍA · la voz del periódico.
+   Fraunces titula, Newsreader narra, JetBrains Mono anota.
+   ═══════════════════════════════════════════════════════════════ */
+
+body {
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  font-optical-sizing: auto;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+/* ── Titulares ─────────────────────────────────────────────────
+   "wonk" activa las cursivas raras de Fraunces; "SOFT" redondea
+   las terminaciones. Es lo que la separa de una serif genérica.  */
+.u-display {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.u-headline {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 72;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ── Etiquetas monoespaciadas: cintillos, folios, metadatos ──── */
+.u-label {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.u-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ── Cuerpo ────────────────────────────────────────────────────*/
+.u-lede {
+  font-size: var(--step-1);
+  line-height: 1.48;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.u-body {
+  max-width: var(--measure);
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+.u-body + .u-body {
+  margin-top: 0;
+  text-indent: 1.6em;
+}
+
+.u-muted {
+  color: var(--ink-muted);
+}
+
+.u-faint {
+  color: var(--ink-faint);
+}
+
+/* ── Capitular ─────────────────────────────────────────────────*/
+.u-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
+  font-weight: 800;
+  float: left;
+  font-size: 4.1em;
+  line-height: 0.78;
+  padding: 0.06em 0.1em 0 0;
+  margin-right: 0.02em;
+  color: var(--accent);
+}
+
+/* ── Cita destacada ────────────────────────────────────────────*/
+.u-pullquote {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 30, 'WONK' 1, 'opsz' 96;
+  font-style: italic;
+  font-size: var(--step-3);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ── Marcador ácido ─────────────────────────────────────────────
+   Resaltado completo, no un subrayado: la franja cubre toda la línea
+   y el texto vira a tinta oscura, así se lee igual en las dos ediciones.
+   `box-decoration-break: clone` reparte la franja cuando el texto salta
+   de línea, en vez de estirar una sola caja. */
+.u-mark {
+  background-image: linear-gradient(var(--acid), var(--acid));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  transition:
+    background-size var(--dur-slow) var(--ease-out),
+    color var(--dur-slow) var(--ease-out);
+  padding-inline: 0.14em;
+  padding-block: 0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.is-revealed .u-mark,
+.u-mark.is-revealed {
+  background-size: 100% 100%;
+  color: var(--mark-ink);
+}
+
+/* ── Enlace editorial: el subrayado se desliza ─────────────────*/
+.u-link {
+  color: var(--link);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-size var(--dur-base) var(--ease-out);
+}
+
+.u-link:hover,
+.u-link:focus-visible {
+  color: var(--link-hover);
+  background-size: 100% 2px;
+}
+
+/* ── Líder punteado (índice de periódico) ──────────────────────*/
+.u-leader {
+  flex: 1;
+  height: 1px;
+  min-width: var(--space-s);
+  background-image: radial-gradient(circle, var(--rule) 1px, transparent 1px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  align-self: flex-end;
+  margin-bottom: 0.38em;
+}

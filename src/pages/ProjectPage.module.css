@@ -1,0 +1,137 @@
+.article {
+  padding-block: var(--space-l) 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.back:hover {
+  color: var(--vermilion);
+}
+
+.back span:first-child {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.back:hover span:first-child {
+  transform: translateX(-4px);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-s);
+  padding-block: var(--space-l) var(--space-m);
+}
+
+.kicker {
+  color: var(--vermilion);
+}
+
+.title {
+  font-size: var(--step-6);
+  margin: 0;
+  max-width: 18ch;
+}
+
+.summary {
+  max-width: 52ch;
+}
+
+.metaBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  align-items: center;
+  padding-block: var(--space-xs);
+  border-block: 1px solid var(--rule);
+}
+
+.metaSpacer {
+  margin-left: auto;
+}
+
+.hero {
+  padding-block: var(--space-m);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+  padding-block: var(--space-m) var(--space-2xl);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.sidebar {
+  display: grid;
+  gap: var(--space-m);
+  border-left: 1px solid var(--rule);
+  padding-left: var(--space-m);
+  position: sticky;
+  top: 5.5rem;
+}
+
+.sidebarBlock {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.sidebarTitle {
+  color: var(--ink-faint);
+  padding-bottom: var(--space-3xs);
+  border-bottom: 1px solid var(--rule);
+}
+
+.empty {
+  color: var(--ink-faint);
+}
+
+/* ── Pie de página: siguiente pieza ──────────────────────────── */
+.next {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nextTitle {
+  font-size: var(--step-3);
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.next:hover .nextTitle {
+  color: var(--vermilion);
+  transform: translateX(6px);
+}
+
+@media (max-width: 62rem) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-m);
+  }
+
+  .title {
+    font-size: var(--step-4);
+    max-width: none;
+  }
+}

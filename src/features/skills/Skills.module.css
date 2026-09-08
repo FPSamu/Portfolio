@@ -1,0 +1,64 @@
+/* ═══ Herramientas: maquetadas como una tabla de cotizaciones ═══ */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--rule);
+}
+
+.group {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: var(--space-s) var(--space-xs) var(--space-m);
+  display: grid;
+  gap: var(--space-2xs);
+  align-content: start;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+.group:hover {
+  background: var(--paper-raised);
+}
+
+.groupLabel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  color: var(--vermilion);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid var(--rule);
+}
+
+.groupCount {
+  margin-left: auto;
+  color: var(--ink-faint);
+}
+
+.items {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding-block: 0.42rem;
+  border-bottom: 1px solid var(--rule-hair);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item:hover {
+  color: var(--electric);
+  transform: translateX(3px);
+}
