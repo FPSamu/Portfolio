@@ -5,7 +5,9 @@ import { ScrollToTop } from './ScrollToTop';
 
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    // `basename` alinea el router con el `base` de Vite: en GitHub Pages
+    // el sitio vive bajo /Portfolio/, no en la raíz del dominio.
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <Routes>
         <Route path={ROUTES.home} element={<HomePage />} />
