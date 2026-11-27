@@ -144,7 +144,7 @@ const en: UiStrings = {
     headline: { lead: 'Software that', em: 'gets used', tail: 'every day.' },
     lede: {
       before:
-        'I am a Software Engineering graduate from ITESO. I build AI agents and test automation at Oracle, regulated banking systems at Murciélago Software, and my own loyalty platform, with ',
+        'I am a Software Engineering graduate from ITESO. I build AI agents and test automation at Oracle, regulated banking systems at Murciélago Software, and my own products, with ',
       mark: 'three apps published on the App Store',
       after: '. I am looking for my first full-time role, starting January 2027.',
     },
@@ -266,8 +266,8 @@ const es: UiStrings = {
     headline: { lead: 'Software que se', em: 'usa todos', tail: 'los días.' },
     lede: {
       before:
-        'Soy ingeniero en Software egresado del ITESO. Construyo agentes de IA y automatización de pruebas en Oracle, sistemas de banca regulada en Murciélago Software y mi propia plataforma de lealtad, con ',
-      mark: 'dos aplicaciones publicadas en la App Store',
+        'Soy ingeniero en Software egresado del ITESO. Construyo agentes de IA y automatización de pruebas en Oracle, sistemas de banca regulada en Murciélago Software y mis propios productos, con ',
+      mark: 'tres aplicaciones publicadas en la App Store',
       after: '. Busco mi primer puesto de tiempo completo, a partir de enero de 2027.',
     },
     cta: 'Ver mi trabajo',

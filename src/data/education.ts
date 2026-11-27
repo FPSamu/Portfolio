@@ -28,7 +28,7 @@ export const education: Localized<EducationEntry[]> = {
       end: '2026',
       detail: 'August 2023 to December 2026',
       summary:
-        'GPA 9.3/10. Software architect of GreenITESO (18-person team), member of the Unitree humanoid robot project and presenter at GAMA Days.',
+        'GPA 9.3/10. Software engineer on GreenITESO (18-person team), member of the Unitree humanoid robot project and presenter at GAMA Days.',
       links: itesoLinks,
       image: { src: iteso, alt: 'Editorial plate for the ITESO degree', tone: 'neutral' },
     },
@@ -54,7 +54,7 @@ export const education: Localized<EducationEntry[]> = {
       end: '2026',
       detail: 'Agosto 2023 a diciembre 2026',
       summary:
-        'Promedio 9.3/10. Arquitecto de software de GreenITESO (equipo de 18 personas), parte del proyecto del robot humanoide Unitree y ponente en GAMA Days.',
+        'Promedio 9.3/10. Ingeniero de software en GreenITESO (equipo de 18 personas), parte del proyecto del robot humanoide Unitree y ponente en GAMA Days.',
       links: itesoLinks,
       image: { src: iteso, alt: 'Lámina editorial de la formación en ITESO', tone: 'neutral' },
     },

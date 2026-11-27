@@ -36,7 +36,7 @@ export const projects: Localized<Project[]> = {
       kicker: 'Cross-platform product',
       title: 'PIA · Personal Income Assistant',
       summary:
-        'A budgeting and personal finance app with AI saving recommendations, launched in 2026 and used by more than 50 people.',
+        'A budgeting and personal finance app with AI saving recommendations, launched on the App Store in 2026 and used by more than 50 people.',
       body: [
         'PIA started from a domestic problem: tracking personal spending in a spreadsheet works right up until you stop updating it. I built a cross-platform application that records the transaction on the spot, with the least possible friction.',
         'The interesting part was synchronisation. Keeping categories and transactions consistent between the device and the server, without forcing the user to wait on the network, meant resolving write ordering and conflicts locally before uploading anything.',
@@ -105,15 +105,15 @@ export const projects: Localized<Project[]> = {
     },
     {
       slug: 'greeniteso',
-      kicker: 'Web platform · Architecture',
+      kicker: 'Web platform · Capstone',
       title: 'GreenITESO',
       summary:
-        'A platform that promotes sustainable habits in the ITESO community. I am the software architect on an 18-person team.',
+        'A platform that promotes sustainable habits in the ITESO community, built by an 18-person team.',
       body: [
-        'GreenITESO is the capstone project of my degree, built by a team of 18 people. As software architect I define the system architecture and the technical decisions, so the whole team builds on the same foundation.',
+        'GreenITESO is the capstone project of my degree, built by a team of 18 people. As a software engineer on the team I helped define the system architecture and the technical decisions for a React and FastAPI stack.',
       ],
       year: '2026',
-      role: 'Software Architect',
+      role: 'Software Engineer',
       org: 'ITESO · Capstone',
       stack: ['React', 'FastAPI'],
       visibility: 'private',
@@ -175,7 +175,7 @@ export const projects: Localized<Project[]> = {
       kicker: 'Producto multiplataforma',
       title: 'PIA · Personal Income Assistant',
       summary:
-        'Aplicación de presupuesto y finanzas personales con recomendaciones de ahorro con IA, lanzada en 2026 y usada por más de 50 personas.',
+        'Aplicación de presupuesto y finanzas personales con recomendaciones de ahorro con IA, lanzada en la App Store en 2026 y usada por más de 50 personas.',
       body: [
         'PIA nació de un problema doméstico: llevar el gasto personal en una hoja de cálculo funciona hasta que dejas de actualizarla. Construí una aplicación multiplataforma que registrara el movimiento en el momento, con la fricción mínima.',
         'La parte interesante fue la sincronización. Mantener las categorías y los movimientos coherentes entre el dispositivo y el servidor, sin obligar al usuario a esperar por la red, exigió resolver el orden de escritura y los conflictos en local antes de subir nada.',
@@ -244,15 +244,15 @@ export const projects: Localized<Project[]> = {
     },
     {
       slug: 'greeniteso',
-      kicker: 'Plataforma web · Arquitectura',
+      kicker: 'Plataforma web · Proyecto integrador',
       title: 'GreenITESO',
       summary:
-        'Plataforma que promueve hábitos sustentables en la comunidad ITESO. Soy el arquitecto de software en un equipo de 18 personas.',
+        'Plataforma que promueve hábitos sustentables en la comunidad ITESO, construida por un equipo de 18 personas.',
       body: [
-        'GreenITESO es el proyecto integrador de mi carrera, construido por un equipo de 18 personas. Como arquitecto de software defino la arquitectura del sistema y las decisiones técnicas, para que todo el equipo construya sobre la misma base.',
+        'GreenITESO es el proyecto integrador de mi carrera, construido por un equipo de 18 personas. Como ingeniero de software del equipo ayudé a definir la arquitectura del sistema y las decisiones técnicas para un stack de React y FastAPI.',
       ],
       year: '2026',
-      role: 'Arquitecto de Software',
+      role: 'Ingeniero de Software',
       org: 'ITESO · Proyecto integrador',
       stack: ['React', 'FastAPI'],
       visibility: 'private',

@@ -16,7 +16,7 @@ export const tickerItems: Localized<string[]> = {
     'Abierto a oportunidades de tiempo completo',
     'Actualmente en Oracle · Software Engineering',
     'Ingeniero en Software · ITESO · Generación 2026',
-    'Dos aplicaciones publicadas en la App Store',
+    'Tres aplicaciones publicadas en la App Store',
     'De agentes de IA a banca regulada y aplicaciones nativas',
     'Ciudadano europeo · Puede trabajar en la UE, el EEE y Suiza sin visa',
     'Disponible desde enero 2027',
