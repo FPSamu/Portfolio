@@ -44,9 +44,15 @@ export const projects: Localized<Project[]> = {
       year: '2025-2026',
       role: 'Software Engineer',
       stack: piaStack,
-      visibility: 'private',
+      visibility: 'public',
       featured: true,
-      links: [],
+      links: [
+        {
+          kind: 'store',
+          label: 'App Store',
+          href: 'https://apps.apple.com/us/app/pia-personal-finance/id6818041952',
+        },
+      ],
       image: {
         src: pia,
         alt: 'PIA running on a phone',
@@ -183,9 +189,15 @@ export const projects: Localized<Project[]> = {
       year: '2025-2026',
       role: 'Ingeniero de Software',
       stack: piaStack,
-      visibility: 'private',
+      visibility: 'public',
       featured: true,
-      links: [],
+      links: [
+        {
+          kind: 'store',
+          label: 'App Store',
+          href: 'https://apps.apple.com/us/app/pia-personal-finance/id6818041952',
+        },
+      ],
       image: {
         src: pia,
         alt: 'PIA funcionando en un teléfono',
