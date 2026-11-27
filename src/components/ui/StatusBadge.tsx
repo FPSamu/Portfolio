@@ -5,6 +5,7 @@ import styles from './StatusBadge.module.css';
 
 const tone: Record<ProjectVisibility, string> = {
   public: styles.public,
+  'open-source': styles.openSource,
   private: styles.private,
   archived: styles.archived,
 };

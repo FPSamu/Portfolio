@@ -42,10 +42,11 @@ export interface ContentImage {
 /**
  * Estado de publicación de un proyecto. Distingue los tres casos reales:
  * - `public`  → está online y se puede visitar
+ * - `open-source` → el código es público en GitHub
  * - `private` → trabajo real pero sin enlace público (cliente, interno, NDA)
  * - `archived`→ existió, ya no está en línea
  */
-export type ProjectVisibility = 'public' | 'private' | 'archived';
+export type ProjectVisibility = 'public' | 'open-source' | 'private' | 'archived';
 
 export interface Project {
   slug: string;

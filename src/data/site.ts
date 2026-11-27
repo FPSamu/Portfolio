@@ -14,13 +14,12 @@ export const site: Localized<SiteConfig> = {
     tagline: 'Software that gets used every day.',
     email: 'samuel.pia@outlook.com',
     availability: 'Open to full-time opportunities',
-    resumeHref: '/documents/cv.pdf',
+    resumeHref: `${import.meta.env.BASE_URL}documents/cv.pdf`,
     socials: [...socials],
     languages: [
       { name: 'Spanish', level: 'Native' },
       { name: 'English', level: 'Professional' },
       { name: 'Italian', level: 'Conversational' },
-      { name: 'French', level: 'Basic' },
     ],
   },
   es: {
@@ -30,13 +29,12 @@ export const site: Localized<SiteConfig> = {
     tagline: 'Software que se usa todos los días.',
     email: 'samuel.pia@outlook.com',
     availability: 'Abierto a oportunidades de tiempo completo',
-    resumeHref: '/documents/cv.pdf',
+    resumeHref: `${import.meta.env.BASE_URL}documents/cv.pdf`,
     socials: [...socials],
     languages: [
       { name: 'Español', level: 'Nativo' },
       { name: 'Inglés', level: 'Profesional' },
       { name: 'Italiano', level: 'Conversacional' },
-      { name: 'Francés', level: 'Básico' },
     ],
   },
 };

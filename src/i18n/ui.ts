@@ -88,6 +88,7 @@ export interface UiStrings {
 
   status: {
     public: string;
+    'open-source': string;
     private: string;
     archived: string;
   };
@@ -143,9 +144,9 @@ const en: UiStrings = {
     headline: { lead: 'Software that', em: 'gets used', tail: 'every day.' },
     lede: {
       before:
-        'I finish my Software Engineering degree at ITESO this December. In the meantime I build AI agents and test automation at Oracle, regulated banking systems at Murciélago Software, and my own loyalty platform, with ',
-      mark: 'two apps published on the App Store',
-      after: '. I am looking for my first full-time role.',
+        'I am a Software Engineering graduate from ITESO. I build AI agents and test automation at Oracle, regulated banking systems at Murciélago Software, and my own loyalty platform, with ',
+      mark: 'three apps published on the App Store',
+      after: '. I am looking for my first full-time role, starting January 2027.',
     },
     cta: 'See my work',
     sealLegend: 'Open to opportunities',
@@ -208,6 +209,7 @@ const en: UiStrings = {
 
   status: {
     public: 'Live',
+    'open-source': 'Open source',
     private: 'No public link',
     archived: 'Archived',
   },
@@ -264,9 +266,9 @@ const es: UiStrings = {
     headline: { lead: 'Software que se', em: 'usa todos', tail: 'los días.' },
     lede: {
       before:
-        'Termino Ingeniería en Software en el ITESO este diciembre. Mientras tanto construyo agentes de IA y automatización de pruebas en Oracle, sistemas de banca regulada en Murciélago Software y mi propia plataforma de lealtad, con ',
+        'Soy ingeniero en Software egresado del ITESO. Construyo agentes de IA y automatización de pruebas en Oracle, sistemas de banca regulada en Murciélago Software y mi propia plataforma de lealtad, con ',
       mark: 'dos aplicaciones publicadas en la App Store',
-      after: '. Busco mi primer puesto de tiempo completo.',
+      after: '. Busco mi primer puesto de tiempo completo, a partir de enero de 2027.',
     },
     cta: 'Ver mi trabajo',
     sealLegend: 'Abierto a oportunidades',
@@ -329,6 +331,7 @@ const es: UiStrings = {
 
   status: {
     public: 'En línea',
+    'open-source': 'Código abierto',
     private: 'Sin enlace público',
     archived: 'Archivado',
   },

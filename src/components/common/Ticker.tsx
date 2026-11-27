@@ -3,17 +3,17 @@ import styles from './Ticker.module.css';
 
 interface TickerProps {
   items: string[];
-  /** Segundos que tarda una vuelta completa. */
+  /** Segundos que tarda una vuelta completa. Por defecto escala con el número de elementos. */
   duration?: number;
 }
 
 /**
- * Cinta de teletipo bajo la cabecera. Corre sola, se detiene al pasar
- * el cursor. La lista se duplica para que el bucle no tenga costura.
+ * Cinta de teletipo bajo la cabecera, en bucle infinito.
+ * Se pintan dos grupos idénticos que se desplazan juntos un 100 % de su ancho:
+ * cuando el primero sale por la izquierda, el segundo ocupa exactamente su lugar,
+ * así que no hay costura sin importar el ancho de la pantalla.
  */
-export function Ticker({ items, duration = 46 }: TickerProps) {
-  const loop = [...items, ...items];
-
+export function Ticker({ items, duration = items.length * 9 }: TickerProps) {
   return (
     <div
       className={styles.ticker}
@@ -21,14 +21,16 @@ export function Ticker({ items, duration = 46 }: TickerProps) {
     >
       {/* Un solo pase es legible para lectores de pantalla; el resto es decorado. */}
       <span className="visually-hidden">{items.join('. ')}</span>
-      <div className={styles.track} aria-hidden="true">
-        {loop.map((item, index) => (
-          <span className={styles.item} key={`${item}-${index}`}>
-            <span className={styles.dot} />
-            {item}
-          </span>
-        ))}
-      </div>
+      {[0, 1].map((copy) => (
+        <div className={styles.group} aria-hidden="true" key={copy}>
+          {items.map((item) => (
+            <span className={styles.item} key={item}>
+              <span className={styles.dot} />
+              {item}
+            </span>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

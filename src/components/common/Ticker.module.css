@@ -10,18 +10,18 @@
   user-select: none;
 }
 
-.track {
+.group {
   display: flex;
   flex: none;
-  gap: 0;
-  min-width: 200%;
-  animation: marquee-drift var(--ticker-duration) linear infinite;
+  min-width: 100%;
+  justify-content: space-around;
+  animation: ticker-loop var(--ticker-duration) linear infinite;
   will-change: transform;
 }
 
-/* Al pasar el cursor la cinta desacelera: invita a leerla. */
-.ticker:hover .track {
-  animation-play-state: paused;
+@keyframes ticker-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
 }
 
 .item {
@@ -45,8 +45,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track {
+  .group {
     animation: none;
-    min-width: 0;
   }
 }
