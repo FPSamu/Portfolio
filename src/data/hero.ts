@@ -1,7 +1,7 @@
 import type { ContentImage } from '@/types/content';
 import type { Localized } from '@/i18n';
 // ⬇️ Cambia esta importación por tu retrato: `import portrait from '@/assets/images/retrato.jpg';`
-import portrait from '@/assets/images/me.jpeg';
+import portrait from '@/assets/images/portrait.jpg';
 
 export interface HeroFact {
   label: string;
@@ -27,12 +27,12 @@ export const hero: Localized<HeroContent> = {
       { label: 'Currently', value: 'Oracle · Software Engineering' },
       { label: 'Degree', value: 'ITESO · Software Engineering, 2026' },
       { label: 'Available', value: 'January 2027' },
-      { label: 'Work rights', value: 'EU citizen · No visa needed' },
+      { label: 'Work rights', value: 'EU citizen · Mexican' },
     ],
     stats: [
       { value: '1.5 M', label: 'Users of the tools I test at Oracle' },
-      { value: '450+', label: 'Active users on RewardsHub' },
-      { value: '200+', label: 'Automated test cases written' },
+      { value: '500+', label: 'Users on RewardsHub' },
+      { value: '400+', label: 'Automated test cases written' },
     ],
   },
   es: {
@@ -45,12 +45,12 @@ export const hero: Localized<HeroContent> = {
       { label: 'Actualmente', value: 'Oracle · Software Engineering' },
       { label: 'Formación', value: 'ITESO · Ing. en Software, 2026' },
       { label: 'Disponible', value: 'Enero 2027' },
-      { label: 'Permiso de trabajo', value: 'Ciudadano UE · Sin visa' },
+      { label: 'Permiso de trabajo', value: 'Ciudadano UE · Mexicano' },
     ],
     stats: [
       { value: '1.5 M', label: 'Usuarios de las herramientas que pruebo en Oracle' },
-      { value: '450+', label: 'Usuarios activos en RewardsHub' },
-      { value: '200+', label: 'Casos de prueba automatizados' },
+      { value: '500+', label: 'Usuarios en RewardsHub' },
+      { value: '400+', label: 'Casos de prueba automatizados' },
     ],
   },
 };

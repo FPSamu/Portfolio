@@ -1,7 +1,7 @@
 import type { Project } from '@/types/content';
 import type { Lang, Localized } from '@/i18n';
 import sportspredict from '@/assets/images/sportspredict.png';
-import pia from '@/assets/images/pia.jpeg';
+import pia from '@/assets/images/pia-dashboard.jpg';
 
 const piaStack = [
   'TypeScript',
@@ -42,7 +42,7 @@ export const projects: Localized<Project[]> = {
         'The interesting part was synchronisation. Keeping categories and transactions consistent between the device and the server, without forcing the user to wait on the network, meant resolving write ordering and conflicts locally before uploading anything.',
       ],
       year: '2025-2026',
-      role: 'Software Engineer',
+      role: 'Founder · Software Engineer',
       stack: piaStack,
       visibility: 'public',
       featured: true,
@@ -58,7 +58,7 @@ export const projects: Localized<Project[]> = {
         alt: 'PIA running on a phone',
         tone: 'neutral',
         fit: 'contain',
-        ratio: '1 / 1',
+        ratio: '4 / 5',
       },
       metrics: [
         { label: 'Users', value: '50+' },
@@ -89,34 +89,13 @@ export const projects: Localized<Project[]> = {
       ],
     },
     {
-      slug: 'unitree-person-following',
-      kicker: 'Robotics · Computer vision',
-      title: 'Unitree G1 Person Following',
-      summary:
-        'A real-time computer vision system that lets a Unitree G1 humanoid robot detect, track and follow a person.',
-      body: [
-        'The goal was easy to say and hard to do. Make a humanoid robot walk with a person using only a camera. YOLOv8-pose finds the person and their shoulders in every frame. The shoulder width works as a distance estimate and the midpoint tells the robot which way to turn.',
-        'Most of the work happened on real hardware. The onboard Jetson has no internet, the robot camera is locked by a factory service and the locomotion controller ignores commands until it is raised step by step. Every fix is documented in the repository, together with the safety layer. Dry run by default, a watchdog that stops the robot when it loses the person, and acceleration limits on every command.',
-      ],
-      year: '2026',
-      role: 'Software Engineer',
-      org: 'ITESO · Team project',
-      stack: ['Python', 'YOLOv8', 'OpenCV', 'PyTorch', 'Unitree SDK', 'NVIDIA Jetson'],
-      visibility: 'open-source',
-      links: [{ kind: 'repo', label: 'GitHub', href: 'https://github.com/FPSamu/Humanoid' }],
-      metrics: [
-        { label: 'Robot', value: 'Unitree G1' },
-        { label: 'Detection', value: 'Real time' },
-      ],
-    },
-    {
       slug: 'greeniteso',
       kicker: 'Web platform · Capstone',
       title: 'GreenITESO',
       summary:
         'A platform that promotes sustainable habits in the ITESO community, built by an 18-person team.',
       body: [
-        'GreenITESO is the capstone project of my degree, built by a team of 18 people. As a software engineer on the team I helped define the system architecture and the technical decisions for a React and FastAPI stack.',
+        'GreenITESO is the capstone project of my degree, built by 18 students in 3 teams. As a software engineer I helped define the system architecture for a React and FastAPI stack, and delivered the communication, dashboard and event features.',
       ],
       year: '2026',
       role: 'Software Engineer',
@@ -149,10 +128,10 @@ export const projects: Localized<Project[]> = {
       summary:
         'A scalable cloud architecture on AWS with load balancing and container orchestration.',
       body: [
-        'A course project at ITESO to design and deploy infrastructure that grows with its traffic. The infrastructure is defined as code with Terraform, the services run on Kubernetes and load balancers spread the traffic between them.',
+        'A course project at ITESO where I designed and deployed infrastructure that grows with its traffic. The infrastructure is defined as code with Terraform, the services run in Docker containers on Kubernetes and load balancers spread the traffic between them.',
       ],
       year: '2026',
-      role: 'Software Engineer',
+      role: 'Software Architect',
       org: 'ITESO',
       stack: ['AWS', 'Terraform', 'Kubernetes', 'Docker'],
       visibility: 'private',
@@ -187,7 +166,7 @@ export const projects: Localized<Project[]> = {
         'La parte interesante fue la sincronización. Mantener las categorías y los movimientos coherentes entre el dispositivo y el servidor, sin obligar al usuario a esperar por la red, exigió resolver el orden de escritura y los conflictos en local antes de subir nada.',
       ],
       year: '2025-2026',
-      role: 'Ingeniero de Software',
+      role: 'Fundador · Ingeniero de Software',
       stack: piaStack,
       visibility: 'public',
       featured: true,
@@ -203,7 +182,7 @@ export const projects: Localized<Project[]> = {
         alt: 'PIA funcionando en un teléfono',
         tone: 'neutral',
         fit: 'contain',
-        ratio: '1 / 1',
+        ratio: '4 / 5',
       },
       metrics: [
         { label: 'Usuarios', value: '50+' },
@@ -234,34 +213,13 @@ export const projects: Localized<Project[]> = {
       ],
     },
     {
-      slug: 'unitree-person-following',
-      kicker: 'Robótica · Visión por computadora',
-      title: 'Unitree G1 Person Following',
-      summary:
-        'Sistema de visión por computadora en tiempo real que permite a un robot humanoide Unitree G1 detectar, rastrear y seguir a una persona.',
-      body: [
-        'La meta era fácil de decir y difícil de lograr. Hacer que un robot humanoide camine junto a una persona usando solo una cámara. YOLOv8-pose encuentra a la persona y sus hombros en cada fotograma. El ancho de los hombros sirve para estimar la distancia y el punto medio le dice al robot hacia dónde girar.',
-        'Casi todo el trabajo fue sobre hardware real. La Jetson del robot no tiene internet, la cámara está ocupada por un servicio de fábrica y el controlador de locomoción ignora los comandos hasta que se activa paso a paso. Cada solución está documentada en el repositorio, junto con la capa de seguridad. Modo de prueba por defecto, un watchdog que detiene al robot cuando pierde a la persona y límites de aceleración en cada comando.',
-      ],
-      year: '2026',
-      role: 'Ingeniero de Software',
-      org: 'ITESO · Proyecto en equipo',
-      stack: ['Python', 'YOLOv8', 'OpenCV', 'PyTorch', 'Unitree SDK', 'NVIDIA Jetson'],
-      visibility: 'open-source',
-      links: [{ kind: 'repo', label: 'GitHub', href: 'https://github.com/FPSamu/Humanoid' }],
-      metrics: [
-        { label: 'Robot', value: 'Unitree G1' },
-        { label: 'Detección', value: 'Tiempo real' },
-      ],
-    },
-    {
       slug: 'greeniteso',
       kicker: 'Plataforma web · Proyecto integrador',
       title: 'GreenITESO',
       summary:
         'Plataforma que promueve hábitos sustentables en la comunidad ITESO, construida por un equipo de 18 personas.',
       body: [
-        'GreenITESO es el proyecto integrador de mi carrera, construido por un equipo de 18 personas. Como ingeniero de software del equipo ayudé a definir la arquitectura del sistema y las decisiones técnicas para un stack de React y FastAPI.',
+        'GreenITESO es el proyecto integrador de mi carrera, construido por 18 estudiantes en 3 equipos. Como ingeniero de software ayudé a definir la arquitectura del sistema para un stack de React y FastAPI, y entregué las funciones de comunicación, dashboard y eventos.',
       ],
       year: '2026',
       role: 'Ingeniero de Software',
@@ -294,10 +252,10 @@ export const projects: Localized<Project[]> = {
       summary:
         'Arquitectura escalable en AWS con balanceo de carga y orquestación de contenedores.',
       body: [
-        'Proyecto de curso en el ITESO para diseñar y desplegar infraestructura que crece con el tráfico. La infraestructura está definida como código con Terraform, los servicios corren en Kubernetes y los balanceadores reparten el tráfico entre ellos.',
+        'Proyecto de curso en el ITESO donde diseñé y desplegué infraestructura que crece con el tráfico. La infraestructura está definida como código con Terraform, los servicios corren en contenedores Docker sobre Kubernetes y los balanceadores reparten el tráfico entre ellos.',
       ],
       year: '2026',
-      role: 'Ingeniero de Software',
+      role: 'Arquitecto de Software',
       org: 'ITESO',
       stack: ['AWS', 'Terraform', 'Kubernetes', 'Docker'],
       visibility: 'private',

@@ -5,6 +5,7 @@ export const tickerItems: Localized<string[]> = {
   en: [
     'Open to full-time opportunities',
     'Currently at Oracle · Software Engineering',
+    'Research Assistant at ITESO · Humanoid robotics',
     'B.S. Software Engineering · ITESO · Class of 2026',
     'Three apps published on the App Store',
     'From AI agents to regulated banking and native apps',
@@ -15,6 +16,7 @@ export const tickerItems: Localized<string[]> = {
   es: [
     'Abierto a oportunidades de tiempo completo',
     'Actualmente en Oracle · Software Engineering',
+    'Asistente de investigación en ITESO · Robótica humanoide',
     'Ingeniero en Software · ITESO · Generación 2026',
     'Tres aplicaciones publicadas en la App Store',
     'De agentes de IA a banca regulada y aplicaciones nativas',

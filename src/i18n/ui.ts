@@ -146,7 +146,7 @@ const en: UiStrings = {
       before:
         'I am a Software Engineering graduate from ITESO. I build AI agents and test automation at Oracle, regulated banking systems at Murciélago Software, and my own products, with ',
       mark: 'three apps published on the App Store',
-      after: '. I am looking for my first full-time role, starting January 2027.',
+      after: '. Now looking for my next team, from January 2027.',
     },
     cta: 'See my work',
     sealLegend: 'Open to opportunities',
@@ -268,7 +268,7 @@ const es: UiStrings = {
       before:
         'Soy ingeniero en Software egresado del ITESO. Construyo agentes de IA y automatización de pruebas en Oracle, sistemas de banca regulada en Murciélago Software y mis propios productos, con ',
       mark: 'tres aplicaciones publicadas en la App Store',
-      after: '. Busco mi primer puesto de tiempo completo, a partir de enero de 2027.',
+      after: '. Ahora busco mi siguiente equipo, a partir de enero de 2027.',
     },
     cta: 'Ver mi trabajo',
     sealLegend: 'Abierto a oportunidades',
